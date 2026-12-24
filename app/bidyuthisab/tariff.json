@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "berc-2026-06",
+  "from": "2026-06",
+  "checked": "2026-12-24",
+  "lifeline": { "upto": 50, "rate": 4.63 },
+  "slabs": [
+    { "upto": 75, "rate": 5.26 },
+    { "upto": 200, "rate": 8.5 },
+    { "upto": 300, "rate": 9.1 },
+    { "upto": 400, "rate": 9.62 },
+    { "upto": 600, "rate": 15.01 },
+    { "upto": null, "rate": 17.35 }
+  ],
+  "demand": 42,
+  "rent1": 40,
+  "rent3": 250,
+  "vatPercent": 5,
+  "rebatePercent": 0.5,
+  "source": "https://desco.gov.bd/pages/static-pages/6ad05ce93c97e6c4ab6519c9",
+  "_help": "Bidyut Hisab downloads this file at most once a day and uses it only when 'checked' (YYYY-MM-DD) is newer than the rates built into the app; a correction published later replaces it. Taka per unit; 'upto' is the last unit of a step, null for the last step; demand is per kW a month; rent1 and rent3 are the monthly rent of a single-phase and a three-phase utility meter (0 when it ends). After an edit, set 'checked' to the day you compared the numbers with the official table, and copy the file to bidyuthisab/tariff.json in myapps."
+}
