@@ -24,6 +24,10 @@ app/
   biyerkhata/              Biyer Khata (বিয়ের খাতা): the privacy policy and the price file the app downloads (the app itself is private)
     privacy.html           https://teatimecrumbles.github.io/app/biyerkhata/privacy.html   <- Play Console "Privacy policy" URL
     prices.json            https://teatimecrumbles.github.io/app/biyerkhata/prices.json    <- read by the app; edit to update prices
+  bidyuthisab/             Bidyut Hisab (বিদ্যুতের হিসাব): the privacy policy and the electricity rates file the app downloads (the app itself is private)
+    privacy.html           https://teatimecrumbles.github.io/app/bidyuthisab/privacy.html   <- Play Console "Privacy policy" URL
+    tariff.json            https://teatimecrumbles.github.io/app/bidyuthisab/tariff.json    <- read by the app; edit to update rates
+    index.html             opens privacy.html, so the folder's own address shows the policy too
   nakshikantha/            Nakshi Kantha Maker (নকশি কাঁথা): only the privacy policy is public (the app itself is Android-only and private)
     privacy.html           https://teatimecrumbles.github.io/app/nakshikantha/privacy.html   <- Play Console "Privacy policy" URL
   darzistudio/             Darzi Studio (দর্জি স্টুডিও): only the privacy policy is public (the app itself is Android-only and private)
@@ -44,6 +48,9 @@ app/
     privacy.html           https://teatimecrumbles.github.io/app/inkling/privacy.html   <- Play Console "Privacy policy" URL
   gardenbook/              Garden Book: only the privacy policy is public (the app itself is Android-only and private)
     privacy.html           https://teatimecrumbles.github.io/app/gardenbook/privacy.html   <- Play Console "Privacy policy" URL
+  catnutrition/            Cat Nutrition Planner (free; portions and care notes for cats): only the privacy policy is public (the app itself is Android-only and private)
+    privacy.html           https://teatimecrumbles.github.io/app/catnutrition/privacy.html   <- Play Console "Privacy policy" URL
+    index.html             opens privacy.html, so the folder's own address shows the policy too
   jamdaniloom/             Jamdani Loom (জামদানি তাঁত): only the privacy policy is public (the app itself is Android-only and private)
     privacy.html           https://teatimecrumbles.github.io/app/jamdaniloom/privacy.html   <- Play Console "Privacy policy" URL
   humsafar/                Humsafar (হামসফর): only the privacy policy is public (the app itself is Android-only and private)
@@ -63,11 +70,15 @@ app/
     privacy.html           https://teatimecrumbles.github.io/app/ekhaari/privacy.html   <- Play Console "Privacy policy" URL
     index.html             opens privacy.html, so the folder's own address shows the policy too
     index.html             opens privacy.html, so the folder's own address shows the policy too
+  amardin/                 Amar Din (আমার দিন; picture routines for autistic children; free): only the privacy policy is public (the app itself is Android-only and private)
+    privacy.html           https://teatimecrumbles.github.io/app/amardin/privacy.html   <- Play Console "Privacy policy" URL
+    index.html             opens privacy.html, so the folder's own address shows the policy too
 assets/
   fonts/, nakshipitha-icon-192.png, sporshochitro-icon-192.png, bangla-braille-icon-192.png, baribanao-icon-192.png,
   biyerkhata-icon-192.png, darzistudio-icon-192.png, islamicpatternstudio-icon-192.png, worlddressglobe-icon-192.png,
   kajerbhasha-icon-192.png, pdffit-icon-192.png, makeyourownsaree-icon-192.png, inkling-icon-192.png, gardenbook-icon-192.png, jamdaniloom-icon-192.png, humsafar-icon-192.png, mehedistudio-icon-192.png, ghorsajao-icon-192.png, photofit-icon-192.png,
-  ekmuthomoyda-icon-192.png, ekcupcha-icon-192.png, ekhaari-icon-192.png
+  ekmuthomoyda-icon-192.png, ekcupcha-icon-192.png, ekhaari-icon-192.png,
+  amardin-icon-192.png, bidyuthisab-icon-192.png, catnutrition-icon-192.png
                            fonts and icons used by the hub pages (index.html, en/index.html)
   site.css                 the look of both hub pages (index.html and en/index.html), with its three themes
   theme.js                 remembers which theme a visitor picked (see "Themes" below)
@@ -153,6 +164,19 @@ Biyer Khata is an Android app (package `bd.biyerkhata.app`). Its code lives in t
   want. The file explains its fields in `_help`; the item ids are listed in `biyerkhata/README.md` in `myapps`. Check that it is
   still valid JSON before you commit (the app ignores a file it cannot read), and before the first paid decorator goes in, read
   "When you add a paid decorator" in `biyerkhata/PUBLISHING.md`.
+
+## Bidyut Hisab: its privacy policy and its rates file
+
+Bidyut Hisab is an Android app (package `io.github.teatimecrumbles.bidyuthisab`). Its code lives in the private repository
+`teatimecrumbles/myapps` (folder `bidyuthisab`). Two of its files are published here:
+
+- `app/bidyuthisab/privacy.html`: the privacy policy. The app carries the same file
+  (`bidyuthisab/app/src/main/assets/web/privacy.html`), and its build fails when the two differ, so change both together.
+- `app/bidyuthisab/tariff.json`: the electricity rates. The app downloads it at most once a day and uses it only when `checked`
+  is newer than the rates built into the app; a corrected file replaces an earlier download. To send new rates to everyone without a new release: compare the numbers with the
+  official table, edit the file and **set `checked` to that day** (YYYY-MM-DD). `_help` in the file explains the fields. The app
+  ignores a file with missing or impossible values, but not a wrong price that looks normal. Copy the file to
+  `bidyuthisab/tariff.json` in `myapps` too (see "When the electricity rates change" in `bidyuthisab/PUBLISHING.md`).
 
 ## Darzi Studio and its privacy policy
 
@@ -248,6 +272,18 @@ the two differ**. So when the policy changes, edit it here and copy the same fil
 `gardenbook/app/src/main/assets/web/privacy.html` in `myapps`. Like the Bangla Braille page, it is self-contained, so the
 same file works on the website and inside the app.
 
+## Cat Nutrition Planner and its privacy policy
+
+Cat Nutrition Planner is an Android app (package `io.github.teatimecrumbles.catnutrition`): daily portions, a monthly plan,
+weigh-ins and care notes for cats; free, with no ads and no purchases. No vet has reviewed it, and it says so. Its code lives
+in the private repository `teatimecrumbles/myapps` (folder `catnutrition`). Only the privacy policy is published here, at
+`app/catnutrition/privacy.html`, because Google Play needs a public address for it.
+
+The app contains a copy of `app/catnutrition/privacy.html` (opened from its More tab), and the app's build **fails if the two
+differ**. So when the policy changes, edit it here and copy the same file to
+`catnutrition/app/src/main/assets/web/privacy.html` in `myapps`. It is self-contained, so the same file works on the website
+and inside the app.
+
 ## Jamdani Loom and its privacy policy
 
 Jamdani Loom is an Android app (package `io.github.teatimecrumbles.jamdaniloom`): free to download, with one optional in-app
@@ -341,3 +377,15 @@ The app contains a copy of `app/ekhaari/privacy.html`, and the app's build **fai
 changes, edit it here and copy the same file to `ekhaari/app/src/main/assets/web/privacy.html` in `myapps`. Like the Bangla
 Braille page, it is self-contained (no fonts, scripts or links to other files), in English and Bangla, so the same file works
 on the website and inside the app.
+
+## Amar Din and its privacy policy
+
+Amar Din (আমার দিন) is a free Android app (package `io.github.teatimecrumbles.amardin`): daily routines in pictures, made with
+autistic children in mind, with no ads and no purchases. It has no internet permission; its one permission is the microphone,
+asked for only when a grown-up presses "Record". Its code lives in the private repository `teatimecrumbles/myapps` (folder
+`amardin`). Only the privacy policy is published here, at `app/amardin/privacy.html`, because Google Play needs a public address
+for it; `app/amardin/index.html` forwards to it.
+
+The app contains a copy of `app/amardin/privacy.html`, and the app's build **fails if the two differ**. So when the policy
+changes, edit it here and copy the same file to `amardin/app/src/main/assets/web/privacy.html` in `myapps`. The page is
+self-contained (no scripts, fonts or other files), in English and Bangla.
